@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Motivation Board</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body {
+text-align: center;
+font-family: 'Times New Roman';
+margin-top: 100px;
+background-color: #cceeff;
+}
+#quoteBox {
+width: 350px;
+margin: 20px auto;
+padding: 20px;
+border: 1px solid black;
+background-color: white;
+display: none;
+}
+button {
+padding: 8px 12px;
+margin: 5px;
+font-family: 'Times New Roman';
+}
+</style>
+</head>
+
+<body>
+
+<h2>Daily Motivation Board</h2>
+
+<button onclick="newQuote()">New Quote</button>
+<button id="hideBtn">Hide</button>
+<button id="showBtn">Show</button>
+<button id="toggleBtn">Toggle</button>
+
+<div id="quoteBox">
+<p id="quoteText"></p>
+</div>
+
+<script>
+var quotes = [
+"Believe in yourself.",
+"Work hard n stay humble.",
+"Success takes time.",
+"Never give up.",
+"Give up on ur dreams n die.",
+"Dream big."
+];
+
+function newQuote() {
+var random = Math.floor(Math.random() * quotes.length);
+document.getElementById("quoteText").innerHTML = quotes[random];
+$("#quoteBox").show();
+}
+
+$(document).ready(function(){
+$("#hideBtn").click(function(){
+$("#quoteBox").hide();
+});
+$("#showBtn").click(function(){
+$("#quoteBox").show();
+});
+$("#toggleBtn").click(function(){
+$("#quoteBox").toggle();
+});
+});
+</script>
+
+</body>
+</html>
